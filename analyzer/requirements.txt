@@ -1,0 +1,11 @@
+# torch / torchaudio and beat_this are installed separately (see Makefile and Dockerfile):
+#   torch==2.16.0 torchaudio==2.11.1   (CPU wheels are enough)
+#   beat_this==1.1.0 --no-deps          (inference only; its training deps are not needed)
+numpy==2.5.5
+scipy==1.18.1
+librosa==1.0.1
+soundfile==0.14.0
+safetensors==0.8.0
+einops==0.8.2
+rotary-embedding-torch==0.9.2
+demucs==4.1.0

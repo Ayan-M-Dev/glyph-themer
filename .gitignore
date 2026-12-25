@@ -1,0 +1,7 @@
+data/
+bin/
+web/node_modules/
+web/dist/
+analyzer/.venv/
+analyzer/models/
+__pycache__/

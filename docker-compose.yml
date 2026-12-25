@@ -1,0 +1,9 @@
+services:
+  glyphthemer:
+    image: ghcr.io/ayan-m-dev/glyph-themer:latest
+    build: .
+    ports: ["3156:3156"]
+    volumes: ["glyphdata:/app/data"]
+    mem_limit: 4g
+volumes:
+  glyphdata:
