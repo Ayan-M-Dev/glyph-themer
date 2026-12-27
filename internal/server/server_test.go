@@ -391,3 +391,12 @@ func TestStatusRejectsBadID(t *testing.T) {
 		t.Fatal("bad id accepted")
 	}
 }
+
+func TestAPanicInOneRequestAnswers500(t *testing.T) {
+	h := logged(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { panic("boom") }))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest("GET", "/api/x", nil))
+	if rec.Code != 500 {
+		t.Fatalf("got %d", rec.Code)
+	}
+}

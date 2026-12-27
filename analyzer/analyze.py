@@ -38,7 +38,7 @@ def log(msg):
 def decode(path):
     """Any audio -> float32 stereo (2, n) at 44.1 kHz via ffmpeg."""
     p = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
+        ["ffmpeg", "-v", "error", "-protocol_whitelist", "file", "-i", path, "-t", "400", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
         capture_output=True, check=True,
     )
     x = np.frombuffer(p.stdout, dtype=np.float32)

@@ -27,6 +27,13 @@ Without Docker: `make run` (needs go, node, ffmpeg), then optionally `make analy
 - **Abuse limits:** per-IP rate limits, 30 MB / 10 min caps, concurrent-job cap, 24 h file expiry. Behind a reverse proxy, run with `-trust-proxy` so limits use the real client IP.
 - No accounts. Library / sharing is a placeholder.
 
+## Testing
+
+    make test            # Go, web and analyzer unit tests
+    scripts/e2e.sh       # against a running server: upload, analyze, regenerate, export, validate the .ogg
+
+CI runs the unit tests, builds the image, runs `scripts/e2e.sh` against the container, and only then publishes it.
+
 ## Lighting
 
 Default style is the *composer* (`internal/glyph/compose.go`): it picks few events per strip, shapes them as flash / sweep / hold / gauge moves, and accents section changes. Details and research in `COMPOSER.md`. `style=flash` (per-hit) and `style=meter` (VU fill) remain available through the API.
