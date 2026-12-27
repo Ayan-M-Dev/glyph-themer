@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime/debug"
 	"strings"
 	"sync"
 	"time"
@@ -103,6 +104,14 @@ func (s *statusRec) WriteHeader(c int) { s.code = c; s.ResponseWriter.WriteHeade
 func logged(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start, rec := time.Now(), &statusRec{w, 200}
+		defer func() { // a bug in one request must answer 500, not drop the connection
+			if e := recover(); e != nil && e != http.ErrAbortHandler {
+				log.Printf("panic in %s %s: %v\n%s", r.Method, r.URL.Path, e, debug.Stack())
+				if rec.code == 200 {
+					fail(rec, 500, "Something went wrong on our side. Please try again.")
+				}
+			}
+		}()
 		next.ServeHTTP(rec, r)
 		if r.URL.Path != "/healthz" && strings.HasPrefix(r.URL.Path, "/api/") {
 			log.Printf("%s %s %d %s", r.Method, r.URL.Path, rec.code, time.Since(start).Round(time.Millisecond))
@@ -567,7 +576,11 @@ func (s *srv) export(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer s.release()
-	out, _ := os.CreateTemp(s.dir, "out-*.ogg")
+	out, err := os.CreateTemp(s.dir, "out-*.ogg")
+	if err != nil {
+		fail(w, 500, "storage error")
+		return
+	}
 	out.Close()
 	defer os.Remove(out.Name())
 	frames := glyph.Render(q.Blocks, q.Keep, dev.Zones, q.LeadMs)

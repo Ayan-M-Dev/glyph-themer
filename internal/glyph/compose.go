@@ -470,8 +470,8 @@ func (b bars) pos(t int) (bar, slot int) {
 		start, l = b[j], b[j]-b[j-1]
 	}
 	slot = int(math.Round(float64(t-start) / float64(max(l, 1)) * 16))
-	if slot >= 16 {
-		slot, j = slot-16, j+1
+	if slot >= 16 { // past the last bar line the song can run on for many bars
+		slot, j = slot%16, j+slot/16
 	}
 	return j, max(slot, 0) // bar 0 starts at the first downbeat
 }

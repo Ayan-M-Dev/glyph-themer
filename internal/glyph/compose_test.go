@@ -777,3 +777,15 @@ func TestFlashesAreShorterInABusyPassage(t *testing.T) {
 		t.Fatalf("alone %d ms; longest in the roll %d ms; %d of the 4 middle roll hits used all three strips: a roll should blink and chase", alone, busy, triples)
 	}
 }
+
+// Music can keep going long after the last bar line the beat model found; the slot must stay inside the bar.
+func TestPositionFarPastTheLastDownbeatStaysInsideTheBar(t *testing.T) {
+	b := newBars([]int{0, 144, 288}) // frames at 60 fps: bars of 2400 ms
+	for _, at := range []int{4800, 5000, 9000, 31000, 600000} {
+		bar, slot := b.pos(at)
+		if slot < 0 || slot > 15 || bar < 0 {
+			t.Fatalf("pos(%d) = bar %d slot %d", at, bar, slot)
+		}
+	}
+	_ = b.groove([]Note{{StartMs: 31000, Strength: 1, Band: "bass"}}, 0.4, 3) // used to panic
+}

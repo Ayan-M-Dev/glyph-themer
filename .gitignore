@@ -5,3 +5,6 @@ web/dist/
 analyzer/.venv/
 analyzer/models/
 __pycache__/
+.vscode/
+.DS_Store
+_t/

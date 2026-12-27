@@ -24,7 +24,7 @@ func run(args ...string) *exec.Cmd {
 }
 
 func DecodePCM(path string) ([]float32, int, error) {
-	out, err := run("-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "44100", "-").Output()
+	out, err := run("-v", "error", "-protocol_whitelist", "file", "-i", path, "-t", "660", "-f", "f32le", "-ac", "1", "-ar", "44100", "-").Output()
 	if err != nil {
 		return nil, 0, fmt.Errorf("decode: %w", err)
 	}
@@ -76,7 +76,7 @@ func Export(src, dst string, keep []Range, fadeInMs, fadeOutMs int, tags [][2]st
 	fmt.Fprintf(&f, "concat=n=%d:v=0:a=1,afade=t=in:d=%.3f,afade=t=out:st=%.3f:d=%.3f",
 		len(keep), float64(fadeInMs)/1000, math.Max(0, float64(total-fadeOutMs)/1000), float64(fadeOutMs)/1000)
 	// Glyph Composer only imports Opus audio in an Ogg container.
-	args := []string{"-v", "error", "-y", "-i", src, "-filter_complex", f.String(), "-c:a", "libopus", "-b:a", "128k", "-ac", "2", "-ar", "48000", "-f", "ogg"}
+	args := []string{"-v", "error", "-y", "-protocol_whitelist", "file", "-i", src, "-filter_complex", f.String(), "-c:a", "libopus", "-b:a", "128k", "-ac", "2", "-ar", "48000", "-f", "ogg"}
 	for _, kv := range tags {
 		args = append(args, "-metadata", kv[0]+"="+kv[1])
 	}

@@ -1,5 +1,6 @@
 name: docker
 on:
+  pull_request:
   push: {branches: [main]}
   workflow_dispatch:
 permissions: {contents: read, packages: write}
@@ -20,7 +21,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with: {context: ., load: true, tags: "glyphthemer:ci", cache-from: "type=gha", cache-to: "type=gha,mode=max"}
+      - name: End-to-end test against the container
+        run: |
+          docker run -d --name gt -p 3156:3156 --memory 6g glyphthemer:ci
+          for i in $(seq 1 30); do curl -fs localhost:3156/healthz && break; sleep 2; done
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          scripts/e2e.sh http://localhost:3156 || { docker logs gt | tail -50; exit 1; }
+      - if: github.event_name == 'push'
+        uses: docker/login-action@v3
         with: {registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}"}
-      - uses: docker/build-push-action@v6
-        with: {context: ., push: true, tags: "ghcr.io/ayan-m-dev/glyph-themer:latest"}
+      - name: Publish
+        if: github.event_name == 'push'
+        uses: docker/build-push-action@v6
+        with: {context: ., push: true, tags: "ghcr.io/ayan-m-dev/glyph-themer:latest", cache-from: "type=gha"}
