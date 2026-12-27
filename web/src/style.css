@@ -6,11 +6,13 @@
   --bg:#000; --panel:rgba(10,10,10,.82); --panel2:#111; --line:#262626; --line2:#3a3a3a;
   --fg:#fff; --mut:#8c8c8c; --dot:rgba(255,255,255,.13); --red:#d71921; --off:#1d1d1d; --warn:#ffb020; --ok:#4ade80;
   color-scheme: dark;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238c8c8c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
 }
 [data-theme=light] {
   --bg:#f3f3f1; --panel:rgba(255,255,255,.85); --panel2:#fff; --line:#d6d6d3; --line2:#b9b9b5;
   --fg:#0a0a0a; --mut:#6b6b6b; --dot:rgba(0,0,0,.14); --off:#e3e3e0; --warn:#b36b00; --ok:#16803c;
   color-scheme: light;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%236b6b6b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
 }
 :root {
   --display:'Doto Variable', ui-monospace, monospace;
@@ -117,7 +119,8 @@ main{max-width:1240px;margin:0 auto;padding:0 20px}
 .title{font-size:13px;overflow-wrap:anywhere;color:var(--fg)}
 .stage-meta .muted{font-size:12px}
 .sel{display:grid;gap:4px;margin-top:6px;text-align:left} .sel span{font:11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
-select{font:13px var(--mono);color:var(--fg);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;min-height:44px;padding:0 12px;width:100%;cursor:pointer}
+select{font:13px var(--mono);color:var(--fg);background:var(--panel2) var(--chev) no-repeat right 14px center/12px;border:1px solid var(--line2);border-radius:12px;min-height:44px;padding:0 38px 0 14px;width:100%;cursor:pointer;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 .tools{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin:-4px 0 10px}
 .scroller{overflow-x:auto;overflow-y:hidden;position:relative;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
@@ -139,16 +142,8 @@ select{font:13px var(--mono);color:var(--fg);background:var(--panel2);border:1px
 .seg button{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--fg);background:transparent;border:0;border-right:1px solid var(--line);min-width:44px;min-height:40px;padding:0 14px;cursor:pointer}
 .seg button:last-child{border:0}.seg button:hover{background:var(--fg);color:var(--bg)} .seg button.on{background:var(--fg);color:var(--bg)}
 
-.gains{display:grid;gap:16px;margin:16px 0 4px}
-.gain{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center}
-.gain label{font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mut);line-height:1.4} .gain label b{display:block;color:var(--fg);font-size:13px;letter-spacing:.06em}
-.gain .right{display:flex;align-items:center;gap:10px} .gain output{font:12px var(--mono);color:var(--mut);min-width:42px;text-align:right}
 .mute{min-width:72px} .mute[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.row{display:grid;gap:12px}@media (min-width:640px){.row{grid-template-columns:1fr 1fr;gap:24px}}
-.field{display:grid;grid-template-columns:34px 1fr 64px;gap:10px;align-items:center;font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
-.field output{text-align:right;letter-spacing:0}
-.field.w{grid-template-columns:96px 1fr 64px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0;cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line2);border-radius:2px}
 input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--fg);border:0;margin-top:-8px;box-shadow:0 0 0 4px var(--bg)}
@@ -186,7 +181,6 @@ details[open].panel summary{margin-bottom:14px}
 .seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 
 /* ---- small screens: keep the phone in view while you edit, and keep the toast out of the way ---- */
-select{text-overflow:ellipsis}
 @media (max-width:979px){
   .ed-side{position:sticky;top:68px;z-index:6}
   .ed-side .panel{padding:10px 14px;margin-bottom:0;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
@@ -197,3 +191,26 @@ select{text-overflow:ellipsis}
 }
 @media (max-width:640px){#status{padding:10px 14px;font-size:12px;bottom:calc(84px + env(safe-area-inset-bottom))}}
 .foot{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+
+/* ---- one control row: label, slider, value, optional action. Same columns everywhere so sliders line up ---- */
+.ctls{display:grid;gap:12px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"lab val act" "sld sld sld";align-items:center;column-gap:12px;row-gap:2px}
+.ctl>.lab{grid-area:lab;font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.ctl>.lab b{display:block;color:var(--fg);font-size:13px;letter-spacing:.06em}
+.ctl>input{grid-area:sld}
+.ctl>output{grid-area:val;font:12px var(--mono);color:var(--mut);text-align:right}
+.ctl>.mute{grid-area:act;min-height:36px}
+.hint{font-size:13px;color:var(--mut);margin:12px 0 0}
+.panel>.muted.small+.ctls{margin-top:18px}
+@media (min-width:560px){
+  .ctl{grid-template-columns:128px minmax(0,1fr) 52px 76px;grid-template-areas:"lab sld val act";column-gap:14px}
+}
+.sel{max-width:360px}
+@media (max-width:559px){
+  .ctl:not(:has(>.mute)){grid-template-columns:minmax(0,1fr) auto}
+  .actions.trim{display:grid;grid-template-columns:repeat(6,1fr)}
+  .actions.trim>.btn{padding:0 8px;text-align:center}
+  .actions.trim>:nth-child(-n+2){grid-column:span 3}
+  .actions.trim>:nth-child(n+3){grid-column:span 2}
+}
+.nw{white-space:nowrap}

@@ -171,15 +171,14 @@ function buildGains() {
   const host = $('gains'); host.replaceChildren()
   for (const band of ['bass', 'mid', 'high']) {
     const strips = dev.groups.filter((g) => g.band === band).map((g) => g.name).join(' · ')
-    const wrap = document.createElement('div'); wrap.className = 'gain'
-    const lab = document.createElement('label'); const b = document.createElement('b'); b.textContent = bandName[band]; lab.append(b, strips || '—')
+    const wrap = document.createElement('div'); wrap.className = 'ctl'
+    const lab = document.createElement('span'); lab.className = 'lab'; const b = document.createElement('b'); b.textContent = bandName[band]; lab.append(b, strips || '—')
     const r = document.createElement('input'); r.type = 'range'; r.min = '0'; r.max = '200'; r.step = '10'; r.value = String(Math.round(gains[band] * 100)); r.setAttribute('aria-label', `${bandName[band]} brightness`)
     const out = document.createElement('output'); out.textContent = r.value + '%'
     const m = document.createElement('button'); m.className = 'btn mute'; m.textContent = muted[band] ? 'Muted' : 'Mute'; m.setAttribute('aria-pressed', String(!!muted[band])); r.disabled = !!muted[band]
     r.oninput = () => { gains[band] = +r.value / 100; out.textContent = r.value + '%'; schedule() }
     m.onclick = () => { muted[band] = !muted[band]; m.setAttribute('aria-pressed', String(muted[band])); m.textContent = muted[band] ? 'Muted' : 'Mute'; r.disabled = muted[band]; schedule() }
-    const right = document.createElement('div'); right.className = 'right'; right.append(out, m)
-    wrap.append(lab, r, right); host.append(wrap)
+    wrap.append(lab, r, out, m); host.append(wrap)
   }
 }
 function schedule() { clearTimeout(regenTimer); regenTimer = window.setTimeout(regen, 350) }

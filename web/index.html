@@ -38,7 +38,7 @@
         <input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus" hidden />
         <span class="drop-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <strong>Choose or drop a song</strong>
-        <span id="drophelp">mp3 · wav · m4a · ogg · flac &nbsp;/&nbsp; 30 MB &nbsp;/&nbsp; 10 min</span>
+        <span id="drophelp">mp3 · wav · m4a · ogg · flac <span class="nw">30 MB · 10 min</span></span>
       </label>
       <p class="fine">Files are processed on this server and deleted after 24 hours. Nothing is public.</p>
     </div>
@@ -83,7 +83,7 @@
             </div>
           </div>
           <p id="selinfo" class="mono muted"></p>
-          <div class="actions">
+          <div class="actions trim">
             <button id="trim" class="btn">Keep selection</button>
             <button id="cut" class="btn">Cut it out</button>
             <button id="undo" class="btn ghost">Undo</button>
@@ -95,14 +95,16 @@
         <div class="panel">
           <div class="sh"><span class="num">02</span><h3>Strips</h3><span class="rule"></span></div>
           <p class="muted small">Each part of the sound drives its own strips. Turn it up, down, or off.</p>
-          <div id="gains" class="gains"></div>
-          <div class="row"><label class="field w">Density <input id="dens" type="range" min="40" max="200" step="10" value="150" aria-label="How busy the lights are" /><output id="densv">150%</output></label></div>
-          <div class="row"><label class="field w">Light lead <input id="lead" type="range" min="0" max="250" step="10" value="40" aria-label="Show the lights this many milliseconds before the sound, to make up for phone or speaker delay" /><output id="leadv">40 ms</output></label></div>
-          <p class="muted small">Lights look late? Raise it, then export again.</p>
+          <div class="ctls">
+            <div id="gains" class="ctls"></div>
+            <div class="ctl"><label class="lab" for="dens">Density</label><input id="dens" type="range" min="40" max="200" step="10" value="150" /><output id="densv">150%</output></div>
+            <div class="ctl"><label class="lab" for="lead">Light lead</label><input id="lead" type="range" min="0" max="250" step="10" value="40" aria-describedby="leadhint" /><output id="leadv">40 ms</output></div>
+          </div>
+          <p class="hint" id="leadhint">Lights look late? Raise Light lead, then export again.</p>
           <div class="sh sub"><h3>Fades</h3><span class="rule"></span></div>
-          <div class="row">
-            <label class="field">In <input id="fin" type="range" min="0" max="2000" step="50" value="100" /><output id="finv">100 ms</output></label>
-            <label class="field">Out <input id="fout" type="range" min="0" max="3000" step="50" value="300" /><output id="foutv">300 ms</output></label>
+          <div class="ctls">
+            <div class="ctl"><label class="lab" for="fin">Fade in</label><input id="fin" type="range" min="0" max="2000" step="50" value="100" /><output id="finv">100 ms</output></div>
+            <div class="ctl"><label class="lab" for="fout">Fade out</label><input id="fout" type="range" min="0" max="3000" step="50" value="300" /><output id="foutv">300 ms</output></div>
           </div>
         </div>
 
